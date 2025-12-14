@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Оформление заявки</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+
+  <fieldset>
+    <label>Тип груза
+      {{ form.cargo_type(class="") }}
+    </label>
+
+    <label>Объем
+      {{ form.volume() }}
+      <small class="muted">Укажите единицу измерения в комментарии (м³ или т).</small>
+    </label>
+
+    <label>Откуда
+      {{ form.route_from() }}
+    </label>
+
+    <label>Куда
+      {{ form.route_to() }}
+    </label>
+
+    <label>Транспорт
+      {{ form.transport_type() }}
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <label>Имя контактного лица
+      {{ form.contact_name() }}
+    </label>
+
+    <label>Телефон
+      {{ form.contact_phone() }}
+    </label>
+
+    <label>Email (необязательно)
+      {{ form.contact_email() }}
+    </label>
+  </fieldset>
+
+  <details>
+    <summary>Данные для юридических лиц (необязательно)</summary>
+    <label>Название компании
+      {{ form.company_name() }}
+    </label>
+
+    <label>ИНН
+      {{ form.company_inn() }}
+    </label>
+
+    <label>БИК
+      {{ form.company_bik() }}
+    </label>
+  </details>
+
+  <label>Комментарий
+    {{ form.comment(rows="3") }}
+  </label>
+
+  <button type="submit">Отправить заявку</button>
+</form>
+{% endblock %}

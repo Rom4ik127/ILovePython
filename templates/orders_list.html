@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список заявок</h2>
+<table>
+  <thead>
+    <tr>
+      <th>№ заказа</th>
+      <th>Дата</th>
+      <th>Груз</th>
+      <th>Объем</th>
+      <th>Маршрут</th>
+      <th>Транспорт</th>
+      <th>Контакт</th>
+      <th>Компания</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+    <tr>
+      <td><a href="{{ url_for('order_success', order_number=o.order_number) }}">{{ o.order_number }}</a></td>
+      <td>{{ o.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td>{{ 'Песок' if o.cargo_type == 'sand' else 'Щебень' }}</td>
+      <td>{{ o.volume }}</td>
+      <td>{{ o.route_from }} → {{ o.route_to }}</td>
+      <td>{{ 'Речной' if o.transport_type == 'river' else 'Авто' }}</td>
+      <td>{{ o.contact_name }} ({{ o.contact_phone }})</td>
+      <td>
+        {% if o.company_name %}
+          {{ o.company_name }}
+        {% else %}
+          —
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

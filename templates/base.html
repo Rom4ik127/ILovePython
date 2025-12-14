@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Заявки на поставку материалов</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@1.5.10/css/pico.min.css">
+  <style>
+    main { max-width: 900px; margin: 0 auto; }
+    .order-number { font-weight: 600; }
+    .muted { color: #666; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><strong>Логистика стройматериалов</strong></li>
+      </ul>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Создать заявку</a></li>
+        <li><a href="{{ url_for('orders_list') }}">Список заявок</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section>
+          {% for category, message in messages %}
+          <article class="{{ category }}">{{ message }}</article>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container">
+    <small class="muted">© {{ 2025 }} Логистика стройматериалов</small>
+  </footer>
+</body>
+</html>

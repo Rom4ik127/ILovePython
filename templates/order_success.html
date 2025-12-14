@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заявка отправлена</h2>
+<p>Ваш номер заказа: <span class="order-number">{{ order.order_number }}</span></p>
+<p>Мы свяжемся с вами для подтверждения деталей и расчёта стоимости.</p>
+
+<article>
+  <header>
+    <strong>Кратко по заявке</strong>
+  </header>
+  <ul>
+    <li><strong>Груз:</strong> {{ 'Песок' if order.cargo_type == 'sand' else 'Щебень' }}</li>
+    <li><strong>Объем:</strong> {{ order.volume }}</li>
+    <li><strong>Маршрут:</strong> {{ order.route_from }} → {{ order.route_to }}</li>
+    <li><strong>Транспорт:</strong> {{ 'Речной' if order.transport_type == 'river' else 'Авто' }}</li>
+    <li><strong>Контакт:</strong> {{ order.contact_name }} ({{ order.contact_phone }}) {% if order.contact_email %}| {{ order.contact_email }}{% endif %}</li>
+    {% if order.company_name %}
+    <li><strong>Компания:</strong> {{ order.company_name }} {% if order.company_inn %}| ИНН: {{ order.company_inn }}{% endif %} {% if order.company_bik %}| БИК: {{ order.company_bik }}{% endif %}</li>
+    {% endif %}
+    {% if order.comment %}
+    <li><strong>Комментарий:</strong> {{ order.comment }}</li>
+    {% endif %}
+    <li><strong>Создано:</strong> {{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</li>
+  </ul>
+</article>
+
+<p><a href="{{ url_for('index') }}">Создать ещё одну заявку</a></p>
+{% endblock %}
